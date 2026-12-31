@@ -1,0 +1,70 @@
+name: CI/CD - Graph Defense
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  ci-check:
+    name: CI - Kiểm tra code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tải mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Kiểm tra file index.html tồn tại
+        run: |
+          test -f index.html
+          echo "Đã tìm thấy index.html"
+
+      - name: Cài Node.js để kiểm tra cú pháp JS (tùy chọn)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Kiểm tra cú pháp JavaScript trong index.html
+        run: |
+          node -e "
+            const fs = require('fs');
+            const html = fs.readFileSync('index.html', 'utf8');
+            const match = html.match(/<script>([\s\S]*?)<\/script>/);
+            if (!match) throw new Error('Không tìm thấy thẻ <script>');
+            new Function(match[1]);
+            console.log('Cú pháp JS hợp lệ!');
+          "
+
+  cd-deploy:
+    name: CD - Deploy GitHub Pages
+    needs: ci-check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Tải mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cấu hình GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Đóng gói artifact (thư mục gốc)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Triển khai lên Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
