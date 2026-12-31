@@ -115,7 +115,58 @@ kbd{font:600 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;padding:3px 5
 .mok:hover{background:rgba(45,212,191,.28)}
 .mclose{position:absolute;top:12px;right:14px;width:30px;height:30px;border-radius:8px;border:1px solid var(--edge);background:rgba(30,41,59,.6);color:var(--mute)}
 .mclose:hover{color:var(--text)}
-@media (max-width:1100px){#hud .brand{display:none}.tool{min-width:0}.go{min-width:0}#legend{font-size:11px;gap:10px}}
+.btn.help{border-color:rgba(45,212,191,.55);color:#99f6e4;background:rgba(45,212,191,.12)}
+.btn.help:hover{background:rgba(45,212,191,.24)}
+/* Coach bar */
+#coach{position:fixed;top:64px;left:276px;right:12px;z-index:4;display:flex;align-items:center;justify-content:center;gap:12px;
+  min-height:38px;padding:6px 16px;border-radius:14px;font-size:15px;font-weight:500;color:#f1f5f9;text-align:center;border-color:rgba(45,212,191,.35)}
+#coach .step{flex:none;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 10px;border-radius:20px;background:rgba(45,212,191,.18);color:#99f6e4}
+#coach.warn{border-color:rgba(245,158,11,.5)}#coach.warn .step{background:rgba(245,158,11,.18);color:#fcd34d}
+#coach b{color:#fff}
+/* Sidebar */
+#side{position:fixed;left:12px;top:64px;width:252px;bottom:130px;z-index:4;border-radius:16px;padding:12px 14px;overflow-y:auto;
+  font-size:12.5px;line-height:1.45;color:#cbd5e1;scrollbar-width:thin;scrollbar-color:#334155 transparent}
+#side section{padding:8px 0;border-bottom:1px solid rgba(148,163,184,.12)}
+#side{display:flex;flex-direction:column}#side section{flex:none}#side section:last-child{order:-1;border-bottom:1px solid rgba(148,163,184,.12)}#side section:nth-last-child(2){border-bottom:0}
+#side h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+#side .cs{color:var(--coral)}#side .cb{color:var(--teal)}
+#side b{color:var(--text)}
+#side small{color:var(--mute)}
+#side u{text-decoration:none;border-bottom:1px solid rgba(148,163,184,.5)}
+#side .mon{display:flex;gap:9px;align-items:flex-start;margin:5px 0}
+#side .mon svg{flex:none;margin-top:2px}
+#side .note{margin-top:6px;color:var(--mute);font-size:12px}
+#side .key{list-style:none}
+#side .key li{display:flex;align-items:center;gap:9px;margin:4px 0}
+#quests{list-style:none}
+#quests li{display:flex;gap:9px;align-items:flex-start;padding:6px 8px;margin:3px -8px;border-radius:9px;color:var(--mute)}
+#quests .ck{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #475569;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;color:transparent}
+#quests li.done{color:#64748b;text-decoration:line-through}
+#quests li.done .ck{background:var(--teal);border-color:var(--teal);color:#042f2e;font-weight:700}
+#quests li.cur{background:rgba(45,212,191,.1);color:var(--text);outline:1px solid rgba(45,212,191,.4)}
+#quests li.cur .ck{border-color:var(--teal)}
+#quests small{display:block;font-size:11.5px;color:var(--mute);text-decoration:none}
+/* Help slides */
+.slide{display:none}
+.slide.show{display:block;animation:pop .2s ease-out}
+.ill{display:block;width:100%;max-width:420px;margin:0 auto 12px;background:rgba(2,6,23,.45);border-radius:14px;border:1px solid var(--edge)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.card{background:rgba(30,41,59,.6);border-radius:12px;padding:12px;border-top:3px solid var(--c);font-size:13px}
+.card b{display:block;font-size:14.5px;color:var(--text)}
+.card small{display:block;color:var(--mute);margin:1px 0 6px}
+.steps{padding-left:22px;margin:8px 0 12px}.steps li{margin:6px 0}
+.note2{margin-top:10px;color:var(--mute)}
+.dots{display:flex;gap:7px;justify-content:center;padding:14px 0 6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#334155;transition:background .2s,transform .2s}
+.dots i.on{background:var(--teal);transform:scale(1.25)}
+.mbody .slide p,.mbody .slide li{font-size:15px}
+.mbody .slide h2{font-size:24px}
+.mfoot{display:flex;justify-content:space-between;align-items:center}
+.mprev{height:38px;padding:0 16px;border-radius:11px;border:1px solid var(--edge);background:rgba(30,41,59,.6);font-weight:600;color:var(--mute)}
+.mprev:hover{color:var(--text)}
+.mprev.hide{visibility:hidden}
+@media (max-width:1100px){#side{display:none}#coach{left:12px}}
+@media (max-width:1100px){#hud .brand{display:none}.tool{min-width:0}.go{min-width:0}}
 </style>
 </head>
 <body>
@@ -129,18 +180,42 @@ kbd{font:600 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;padding:3px 5
   <div class="sp"></div>
   <button class="btn" id="bSpeed" title="Đổi tốc độ game">Tốc độ <b id="speedTxt">1x</b></button>
   <button class="btn" id="bPause" title="Tạm dừng / Tiếp tục (Space)">Tạm dừng</button>
-  <button class="btn on" id="bAlgo" title="Hiện đường đi BFS / Dijkstra và dist[]"><span class="sw"></span>Hiện thuật toán</button>
-  <button class="btn" id="bHelp" title="Hướng dẫn cách chơi">? Cách chơi</button>
+  <button class="btn on" id="bAlgo" title="Vẽ đường đi mà Scout (cam, nét đứt) và Tank (xanh, nét liền) sẽ chọn"><span class="sw"></span>Hiện đường quái đi</button>
+  <button class="btn" id="bDist" title="Hiện số d (tổng trọng số nhỏ nhất từ S) và h (số cạnh ít nhất) cạnh mỗi nút"><span class="sw"></span>Hiện số d / h</button>
+  <button class="btn help" id="bHelp" title="Xem hướng dẫn từng bước">? Hướng dẫn</button>
   <button class="btn" id="bTerms" title="Điều khoản sử dụng">Điều khoản</button>
   <button class="btn" id="bRestart" title="Chơi lại từ đầu">&#8635; Chơi lại</button>
 </div>
 
-<div id="legend" class="glass">
-  <span><svg width="16" height="14" viewBox="0 0 16 14"><path d="M8 1.5L14.5 12.5H1.5Z" fill="#fb923c"/></svg><b>Scout</b> – BFS · ít bước nhất</span>
-  <span><svg width="14" height="14" viewBox="0 0 14 14"><rect x="1.5" y="1.5" width="11" height="11" rx="2" fill="#38bdf8"/></svg><b>Tank</b> – Dijkstra · tổng trọng số nhỏ nhất</span>
-  <span><svg width="26" height="6"><line x1="1" y1="3" x2="25" y2="3" stroke="#fb923c" stroke-width="2.4" stroke-dasharray="5 4"/></svg>BFS</span>
-  <span><svg width="26" height="6"><line x1="1" y1="3" x2="25" y2="3" stroke="#38bdf8" stroke-width="2.8"/></svg>Dijkstra</span>
-</div>
+<div id="coach" class="glass"><span class="step" id="coachStep">BƯỚC 1</span><span id="coachTxt"></span></div>
+
+<aside id="side" class="glass">
+  <section>
+    <h4>Mục tiêu</h4>
+    <p>Quái xuất phát từ <b class="cs">S</b> và đi dọc các đường về <b class="cb">B</b> (nhà chính). <b>Đừng để chúng chạm B.</b> Sống sót 5 wave để thắng.</p>
+  </section>
+  <section>
+    <h4>Có 2 loại quái</h4>
+    <div class="mon"><svg width="22" height="20" viewBox="0 0 22 20"><path d="M11 2L20 17H2Z" fill="#fb923c"/></svg>
+      <div><b>Scout</b> <small>nhanh, ít máu</small><br>Chọn đường <u>ít đoạn nhất</u> (không quan tâm con số)</div></div>
+    <div class="mon"><svg width="22" height="20" viewBox="0 0 22 20"><rect x="3" y="2" width="16" height="16" rx="3" fill="#38bdf8"/></svg>
+      <div><b>Tank</b> <small>chậm, nhiều máu</small><br>Chọn đường có <u>tổng con số nhỏ nhất</u></div></div>
+    <p class="note">Con số trên mỗi đường = độ “tốn công” khi đi qua. Số càng lớn, quái càng ngại đi.</p>
+  </section>
+  <section>
+    <h4>Chú thích màu</h4>
+    <ul class="key">
+      <li><svg width="30" height="8"><line x1="1" y1="4" x2="29" y2="4" stroke="#fb923c" stroke-width="2.6" stroke-dasharray="5 4"/></svg>Đường Scout sẽ đi</li>
+      <li><svg width="30" height="8"><line x1="1" y1="4" x2="29" y2="4" stroke="#38bdf8" stroke-width="3"/></svg>Đường Tank sẽ đi</li>
+      <li><svg width="30" height="8"><line x1="1" y1="4" x2="29" y2="4" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4"/></svg>Bẫy: +6, quái đi chậm</li>
+      <li><svg width="30" height="8"><line x1="1" y1="4" x2="29" y2="4" stroke="#ef4444" stroke-width="3" stroke-dasharray="2 5"/></svg>Tường: đường bị chặn (∞)</li>
+    </ul>
+  </section>
+  <section>
+    <h4>Nhiệm vụ làm quen</h4>
+    <ol id="quests"></ol>
+  </section>
+</aside>
 
 <div id="hint"></div>
 <div id="toast"></div>
@@ -148,16 +223,16 @@ kbd{font:600 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;padding:3px 5
 <div id="dock" class="glass">
   <button class="tool" data-tool="tower" style="--c:#e2e8f0">
     <svg class="ic" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="14" cy="14" r="7.5"/><circle cx="14" cy="14" r="2.4" fill="currentColor"/><path d="M14 14L24 8"/></svg>
-    <span class="tx"><span class="nm">Trụ bắn</span><span class="pr" data-cost="tower">● 80</span></span><kbd>1</kbd></button>
+    <span class="tx"><span class="nm">Trụ bắn</span><span class="pr" data-cost="tower">● 80 · bắn quái</span></span><kbd>1</kbd></button>
   <button class="tool" data-tool="trap" style="--c:#f59e0b">
     <svg class="ic" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 11c3-3 5-3 8 0s5 3 8 0 4-2 6-1M3 18c3-3 5-3 8 0s5 3 8 0 4-2 6-1"/></svg>
-    <span class="tx"><span class="nm">Bẫy đầm lầy</span><span class="pr" data-cost="trap">● 40 · +6 · chậm 50%</span></span><kbd>2</kbd></button>
+    <span class="tx"><span class="nm">Bẫy đầm lầy</span><span class="pr" data-cost="trap">● 40 · làm quái đi chậm</span></span><kbd>2</kbd></button>
   <button class="tool" data-tool="wall" style="--c:#ef4444">
     <svg class="ic" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="14" cy="14" r="9" stroke-width="1.6"/><path d="M8.5 8.5l11 11M19.5 8.5l-11 11"/></svg>
-    <span class="tx"><span class="nm">Tường chắn</span><span class="pr" data-cost="wall">● 50 · trọng số ∞</span></span><kbd>3</kbd></button>
+    <span class="tx"><span class="nm">Tường chắn</span><span class="pr" data-cost="wall">● 50 · chặn đường đi</span></span><kbd>3</kbd></button>
   <button class="tool" data-tool="sell" style="--c:#2dd4bf">
     <svg class="ic" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h13a4 4 0 010 8H9"/><path d="M10 6L6 10l4 4"/><circle cx="19" cy="21" r="0.1"/></svg>
-    <span class="tx"><span class="nm">Gỡ / Bán</span><span class="pr">hoàn 70% vàng</span></span><kbd>4</kbd></button>
+    <span class="tx"><span class="nm">Gỡ / Bán</span><span class="pr">bán lại, nhận 70% vàng</span></span><kbd>4</kbd></button>
   <div class="sep"></div>
   <button class="tool go" id="bGo">
     <span class="tx"><span class="nm" id="goTxt">Bắt đầu Wave 1</span><span class="pr">&nbsp;</span></span><kbd>Space</kbd></button>
@@ -168,29 +243,54 @@ kbd{font:600 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;padding:3px 5
 <div id="modal" class="modal"><div class="mcard glass">
   <button class="mclose" id="mClose" aria-label="Đóng">✕</button>
   <div id="mHelp" class="mbody">
-    <h2>Cách chơi</h2>
-    <p class="lead">Ngăn quái đi từ <b style="color:#fb7185">S</b> (Spawn) về <b style="color:#2dd4bf">B</b> (nhà chính) bằng cách xây trụ và thay đổi đồ thị. Sống sót <b>5 wave</b> để thắng. HP về 0 là thua.</p>
-    <h3>Hai loại quái</h3>
-    <ul>
-      <li><b style="color:#fb923c">▲ Scout</b> dùng <b>BFS</b>: chọn đường <b>ít cạnh nhất</b>, bỏ qua trọng số. Nhanh, ít máu.</li>
-      <li><b style="color:#38bdf8">■ Tank</b> dùng <b>Dijkstra</b>: chọn đường <b>tổng trọng số nhỏ nhất</b>. Chậm, nhiều máu, lọt vào base mất 2 HP.</li>
-    </ul>
-    <h3>Công cụ</h3>
-    <table>
-      <tr><td><kbd>1</kbd> Trụ bắn <small>(80)</small></td><td>Đặt lên <b>nút trống</b>, tự bắn quái trong tầm.</td></tr>
-      <tr><td><kbd>2</kbd> Bẫy đầm lầy <small>(40)</small></td><td>Đặt lên <b>cạnh</b>: trọng số +6 và quái chậm 50%. Dijkstra né bẫy, BFS thì không.</td></tr>
-      <tr><td><kbd>3</kbd> Tường chắn <small>(50)</small></td><td>Đặt lên <b>cạnh</b>: trọng số ∞. Không được chặn kín đường về nhà chính.</td></tr>
-      <tr><td><kbd>4</kbd> Gỡ / Bán</td><td>Nhấp vào trụ, bẫy hoặc tường để nhận lại 70% vàng.</td></tr>
-      <tr><td><kbd>Space</kbd></td><td>Bắt đầu wave / Tạm dừng / Tiếp tục.</td></tr>
-      <tr><td><kbd>Esc</kbd> hoặc chuột phải</td><td>Hủy công cụ đang chọn.</td></tr>
-    </table>
-    <h3>Mẹo</h3>
-    <ul>
-      <li>Bật <b>Hiện thuật toán</b>: nét đứt cam là đường BFS, nét liền xanh là Dijkstra; <code>d=</code> là tổng trọng số nhỏ nhất từ S, <code>h=</code> là số cạnh ít nhất.</li>
-      <li>Mỗi khi bạn đổi đồ thị, quái đang sống tự tính lại đường đi. Hãy ép chúng vào đường vòng dài có nhiều trụ.</li>
-      <li>Một bẫy đặt khéo có thể tách Scout và Tank sang hai tuyến khác nhau.</li>
-      <li>Hết mỗi wave bạn nhận thêm vàng thưởng để chuẩn bị cho wave sau.</li>
-    </ul>
+    <div class="slide show">
+      <svg viewBox="0 0 420 120" class="ill"><g stroke="#334155" stroke-width="3" stroke-linecap="round"><line x1="45" y1="60" x2="140" y2="28"/><line x1="45" y1="60" x2="140" y2="92"/><line x1="140" y1="28" x2="240" y2="60"/><line x1="140" y1="92" x2="240" y2="60"/><line x1="240" y1="60" x2="372" y2="60"/></g>
+      <g fill="#0f172a" stroke="#64748b" stroke-width="2"><circle cx="140" cy="28" r="11"/><circle cx="140" cy="92" r="11"/><circle cx="240" cy="60" r="11"/></g>
+      <circle cx="45" cy="60" r="19" fill="#0f172a" stroke="#fb7185" stroke-width="3"/><text x="45" y="65" text-anchor="middle" fill="#fb7185" font-weight="700" font-size="15">S</text>
+      <circle cx="375" cy="60" r="19" fill="#0f172a" stroke="#2dd4bf" stroke-width="3"/><text x="375" y="65" text-anchor="middle" fill="#2dd4bf" font-weight="700" font-size="15">B</text>
+      <path d="M92 38l10-5-3 11z" fill="#fb923c"/><rect x="288" y="53" width="13" height="13" rx="3" fill="#38bdf8"/></svg>
+      <h2>Bảo vệ nhà chính</h2>
+      <p>Quái xuất phát từ <b style="color:#fb7185">S</b> và đi dọc các đường nối để về <b style="color:#2dd4bf">B</b> (nhà chính). Nhiệm vụ của bạn là <b>hạ chúng trước khi chúng chạm B</b>. Sống sót qua <b>5 wave</b> là thắng.</p>
+    </div>
+    <div class="slide">
+      <svg viewBox="0 0 420 120" class="ill">
+      <path d="M50 62Q210 -22 370 62" fill="none" stroke="#fb923c" stroke-width="3.4" stroke-dasharray="8 6"/>
+      <g stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"><line x1="50" y1="62" x2="210" y2="98"/><line x1="210" y1="98" x2="370" y2="62"/></g>
+      <g font-size="13" font-weight="700" text-anchor="middle"><rect x="192" y="9" width="36" height="22" rx="11" fill="#0b1120" stroke="#fb923c"/><text x="210" y="25" fill="#fdba74">9</text>
+      <rect x="107" y="68" width="30" height="22" rx="11" fill="#0b1120" stroke="#38bdf8"/><text x="122" y="84" fill="#7dd3fc">2</text>
+      <rect x="283" y="68" width="30" height="22" rx="11" fill="#0b1120" stroke="#38bdf8"/><text x="298" y="84" fill="#7dd3fc">2</text></g>
+      <circle cx="210" cy="98" r="11" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+      <circle cx="50" cy="62" r="18" fill="#0f172a" stroke="#fb7185" stroke-width="3"/><text x="50" y="67" text-anchor="middle" fill="#fb7185" font-weight="700" font-size="14">S</text>
+      <circle cx="370" cy="62" r="18" fill="#0f172a" stroke="#2dd4bf" stroke-width="3"/><text x="370" y="67" text-anchor="middle" fill="#2dd4bf" font-weight="700" font-size="14">B</text></svg>
+      <h2>Con số trên mỗi đường là gì?</h2>
+      <p>Đó là độ <b>“tốn công”</b> khi đi qua đường đó — số càng lớn, quái càng ngại đi. Hai loại quái chọn đường theo hai cách khác nhau:</p>
+      <ul>
+        <li><b style="color:#fb923c">▲ Scout</b> chọn đường <b>ít đoạn nhất</b> → đi thẳng (1 đoạn, tốn 9), kệ con số.</li>
+        <li><b style="color:#38bdf8">■ Tank</b> chọn đường <b>tổng con số nhỏ nhất</b> → đi vòng (2 + 2 = 4, rẻ hơn).</li>
+      </ul>
+    </div>
+    <div class="slide">
+      <h2>Bạn có 3 công cụ</h2>
+      <div class="cards">
+        <div class="card" style="--c:#e2e8f0"><b>Trụ bắn</b><small>đặt lên <u>vòng tròn</u></small>Tự bắn quái đi ngang qua trong tầm.</div>
+        <div class="card" style="--c:#f59e0b"><b>Bẫy đầm lầy</b><small>đặt lên <u>đường</u></small>Cộng thêm +6 và làm quái chậm. Tank sẽ tìm đường khác để né.</div>
+        <div class="card" style="--c:#ef4444"><b>Tường chắn</b><small>đặt lên <u>đường</u></small>Đóng hẳn đường đó. Nhưng không được chặn kín mọi lối về B.</div>
+      </div>
+      <p style="margin-top:12px">Mỗi lần bạn thêm hoặc gỡ bẫy/tường, quái <b>tự tìm đường mới</b> — hãy ép chúng đi vào nơi có nhiều trụ. Dùng <b>Gỡ / Bán</b> để lấy lại 70% vàng.</p>
+    </div>
+    <div class="slide">
+      <h2>Bắt đầu thôi!</h2>
+      <ol class="steps">
+        <li>Nhìn <b>thanh chỉ dẫn</b> phía trên bản đồ — nó luôn nói bước tiếp theo cần làm.</li>
+        <li>Làm theo các <b>nhiệm vụ làm quen</b> ở cột bên trái (đặt trụ, bẫy, tường).</li>
+        <li>Nhấn <kbd>Space</kbd> hoặc nút <b>Bắt đầu Wave</b> để quái xuất phát. Trong wave bạn vẫn xây thêm được.</li>
+      </ol>
+      <table><tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></td><td>Chọn Trụ / Bẫy / Tường / Gỡ</td></tr>
+      <tr><td><kbd>Space</kbd></td><td>Bắt đầu wave · Tạm dừng · Tiếp tục</td></tr>
+      <tr><td><kbd>Esc</kbd> / chuột phải</td><td>Bỏ chọn công cụ</td></tr></table>
+      <p class="note2">Muốn xem số liệu thuật toán? Bật nút <b>Hiện số d / h</b> trên thanh trên cùng.</p>
+    </div>
+    <div class="dots" id="dots"></div>
   </div>
   <div id="mTerms" class="mbody">
     <h2>Điều khoản sử dụng</h2>
@@ -205,7 +305,7 @@ kbd{font:600 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;padding:3px 5
       <li><b>Thay đổi điều khoản.</b> Điều khoản có thể được cập nhật mà không cần báo trước.</li>
     </ol>
   </div>
-  <div class="mfoot"><button id="mOk" class="mok">Đã hiểu</button></div>
+  <div class="mfoot"><button id="mPrev" class="mprev">‹ Quay lại</button><button id="mOk" class="mok">Đã hiểu</button></div>
 </div></div>
 
 <div id="end"><div id="endCard" class="glass">
@@ -364,7 +464,8 @@ let G = null;
 function newState() {
   return {
     graph: buildGraph(), gold: CFG.startGold, hp: CFG.startHP, wave: 1, phase: 'build', paused: false, speed: 1,
-    tool: null, showAlgo: true, towers: new Map(), monsters: [], bullets: [], particles: [], floats: [], pulses: [],
+    tool: null, showAlgo: true, showDist: false, quests: { tower: false, trap: false, wall: false, start: false },
+    towers: new Map(), monsters: [], bullets: [], particles: [], floats: [], pulses: [],
     spawnQ: [], spawnT: 0, stats: { kills: 0, reroutes: 0 }, algo: { bfs: null, dij: null }, hover: null,
     baseFlash: 0, time: 0, mid: 1
   };
@@ -411,16 +512,16 @@ function checkWall(e) {
 function edgeMid(e) { const A = nodeOf(e.a), B = nodeOf(e.b); return { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 }; }
 function placeTower(n) {
   const err = checkTower(n); if (err) return err;
-  G.gold -= CFG.cost.tower; G.towers.set(n.id, { cd: 0, recoil: 0, ang: -0.6 });
+  G.gold -= CFG.cost.tower; G.towers.set(n.id, { cd: 0, recoil: 0, ang: -0.6 }); G.quests.tower = true;
   burst(n.x, n.y, '#e2e8f0', 8); return null;
 }
 function placeTrap(e) {
   const err = checkTrap(e); if (err) return err;
-  G.gold -= CFG.cost.trap; e.trap = true; const m = edgeMid(e); burst(m.x, m.y, COL.trap, 8); onGraphChanged(); return null;
+  G.gold -= CFG.cost.trap; e.trap = true; G.quests.trap = true; const m = edgeMid(e); burst(m.x, m.y, COL.trap, 8); onGraphChanged(); return null;
 }
 function placeWall(e) {
   const err = checkWall(e); if (err) return err;
-  G.gold -= CFG.cost.wall; e.wall = true; const m = edgeMid(e); burst(m.x, m.y, COL.wall, 10); onGraphChanged(); return null;
+  G.gold -= CFG.cost.wall; e.wall = true; G.quests.wall = true; const m = edgeMid(e); burst(m.x, m.y, COL.wall, 10); onGraphChanged(); return null;
 }
 function sellTower(n) {
   if (!G.towers.has(n.id)) return 'Không có trụ ở đây';
@@ -457,7 +558,7 @@ function startWave() {
   const d = waveDef(G.wave); G.spawnQ = [];
   for (let i = 0; i < d.count; i++) G.spawnQ.push(Math.random() < d.tank ? 'tank' : 'scout');
   if (d.tank > 0 && !G.spawnQ.includes('tank')) G.spawnQ[d.count >> 1] = 'tank';
-  G.spawnT = 0.5; G.phase = 'wave'; G.paused = false;
+  G.spawnT = 0.5; G.phase = 'wave'; G.paused = false; G.quests.start = true;
   toast('Wave ' + G.wave + ' bắt đầu!');
 }
 function spawnMonster(type) {
@@ -589,16 +690,42 @@ function toast(msg, bad) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.className = bad ? 'bad' : '', 2400);
 }
 const HINTS = {
-  null: 'Chọn công cụ (1–4) · Space: bắt đầu / tạm dừng wave · Esc hoặc chuột phải: hủy',
-  tower: 'Trụ bắn: nhấp vào một nút trống để đặt · vòng tròn mờ là tầm bắn',
-  trap: 'Bẫy đầm lầy: nhấp vào cạnh · trọng số +6 và làm chậm 50% — Dijkstra sẽ né, BFS thì không',
-  wall: 'Tường chắn: nhấp vào cạnh · trọng số ∞ — không được chặn kín đường về nhà chính',
-  sell: 'Gỡ / Bán: nhấp vào trụ, bẫy hoặc tường để nhận lại 70% vàng'
+  null: 'Chưa chọn công cụ — bấm phím <b>1</b>, <b>2</b>, <b>3</b>, <b>4</b> hoặc bấm nút bên dưới',
+  tower: '<b>Trụ bắn</b>: nhấp vào một <b>vòng tròn</b> (nút) trống để đặt · vòng nét đứt là tầm bắn',
+  trap: '<b>Bẫy</b>: nhấp vào một <b>đoạn đường</b> · +6 tốn công, quái đi chậm · Tank sẽ tránh bẫy, Scout thì không',
+  wall: '<b>Tường</b>: nhấp vào một <b>đoạn đường</b> để chặn hẳn · không được chặn kín mọi lối về B',
+  sell: '<b>Gỡ / Bán</b>: nhấp vào trụ, bẫy hoặc tường để nhận lại 70% vàng'
 };
+const QUESTS = [
+  { key: 'tower', title: 'Đặt 1 Trụ bắn', coach: 'Bấm phím <b>1</b> (Trụ bắn), rồi nhấp vào một <b>vòng tròn</b> nằm trên đường xanh', sub: 'Bấm phím 1, rồi nhấp vào một vòng tròn trên đường xanh.' },
+  { key: 'trap', title: 'Đặt 1 Bẫy lên đường', coach: 'Bấm phím <b>2</b> (Bẫy), rồi nhấp vào một <b>đoạn đường xanh</b> — quan sát đường đi đổi hướng', sub: 'Bấm phím 2, nhấp vào đoạn đường xanh. Tank sẽ đổi đường để né!' },
+  { key: 'wall', title: 'Đặt 1 Tường chặn đường', coach: 'Bấm phím <b>3</b> (Tường), rồi nhấp vào một <b>đoạn đường</b> — quái buộc phải đi vòng', sub: 'Bấm phím 3, nhấp vào một đoạn đường. Quái phải đi vòng.' },
+  { key: 'start', title: 'Bắt đầu Wave 1', coach: 'Nhấn <b>Space</b> (hoặc nút xanh “Bắt đầu Wave”) để quái xuất phát', sub: 'Nhấn Space hoặc nút “Bắt đầu Wave”.' }
+];
 const $ = id => document.getElementById(id);
 const toolBtns = [...document.querySelectorAll('.tool[data-tool]')];
 let uiCache = {};
 function setText(id, v) { if (uiCache[id] !== v) { uiCache[id] = v; $(id).textContent = v; } }
+function setHTML(id, v) { if (uiCache['h' + id] !== v) { uiCache['h' + id] = v; $(id).innerHTML = v; } }
+function curQuest() { return QUESTS.findIndex(q => !G.quests[q.key]); }
+function renderQuests() {
+  const cur = curQuest();
+  setHTML('quests', QUESTS.map((q, i) => '<li class="' + (G.quests[q.key] ? 'done' : i === cur ? 'cur' : '') + '"><span class="ck">✓</span><span>' +
+    q.title + (i === cur ? '<small>' + q.sub + '</small>' : '') + '</span></li>').join(''));
+}
+function updateCoach() {
+  let step, txt, warn = false;
+  const cur = curQuest();
+  if (G.phase === 'wave') {
+    const left = G.monsters.length + G.spawnQ.length;
+    if (G.paused) { step = 'TẠM DỪNG'; txt = 'Nhấn <b>Space</b> để chơi tiếp'; warn = true; }
+    else { step = 'WAVE ' + G.wave; txt = 'Còn <b>' + left + '</b> quái · bạn vẫn đặt / gỡ được — quái sẽ tự tìm đường mới'; }
+  } else if (G.phase === 'build') {
+    if (cur >= 0 && G.wave === 1) { step = 'BƯỚC ' + (cur + 1) + '/' + QUESTS.length; txt = QUESTS[cur].coach; }
+    else { step = 'SẴN SÀNG'; txt = 'Xây thêm nếu muốn, rồi nhấn <b>Space</b> để bắt đầu <b>Wave ' + G.wave + '</b>'; }
+  } else { step = G.phase === 'won' ? 'THẮNG' : 'THUA'; txt = 'Bấm “Chơi lại” để thử lần nữa'; }
+  setText('coachStep', step); setHTML('coachTxt', txt); $('coach').classList.toggle('warn', warn);
+}
 function updateUI() {
   setText('hp', String(G.hp)); setText('gold', String(G.gold)); setText('wave', Math.min(G.wave, CFG.waves) + '/' + CFG.waves);
   const r = G.hp / CFG.startHP, f = $('hpFill');
@@ -608,10 +735,11 @@ function updateUI() {
     const t = b.dataset.tool; b.classList.toggle('active', G.tool === t);
     b.classList.toggle('poor', !!CFG.cost[t] && G.gold < CFG.cost[t]);
   }
-  $('bAlgo').classList.toggle('on', G.showAlgo);
+  $('bAlgo').classList.toggle('on', G.showAlgo); $('bDist').classList.toggle('on', G.showDist);
   const go = G.phase === 'build' ? 'Bắt đầu Wave ' + G.wave : G.phase === 'wave' ? (G.paused ? 'Tiếp tục' : 'Tạm dừng') : '—';
   setText('goTxt', go); setText('bPause', G.paused ? 'Tiếp tục' : 'Tạm dừng');
-  setText('hint', HINTS[G.tool]);
+  setHTML('hint', HINTS[G.tool]);
+  renderQuests(); updateCoach();
 }
 function setTool(t) { G.tool = (G.tool === t) ? null : t; }
 function togglePause() { if (G.phase === 'wave') G.paused = !G.paused; }
@@ -623,9 +751,9 @@ let W = 0, H = 0, DPR = 1; const view = { s: 1, ox: 0, oy: 0 };
 function resize() {
   DPR = window.devicePixelRatio || 1; W = window.innerWidth; H = window.innerHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-  const top = 98, bottom = 122, bw = 945, bh = 525;
-  const s = Math.max(0.3, Math.min((W - 40) / bw, (H - top - bottom) / bh, 1.7));
-  view.s = s; view.ox = (W - bw * s) / 2 - 30 * s; view.oy = top + (H - top - bottom - bh * s) / 2 - 22 * s;
+  const left = W > 1100 ? 276 : 12, top = 112, bottom = 130, bw = 945, bh = 525, aw = W - left - 14;
+  const s = Math.max(0.3, Math.min(aw / bw, (H - top - bottom) / bh, 1.7));
+  view.s = s; view.ox = left + (aw - bw * s) / 2 - 30 * s; view.oy = top + (H - top - bottom - bh * s) / 2 - 22 * s;
 }
 window.addEventListener('resize', resize);
 const mouse = { x: 0, y: 0, in: false };
@@ -678,11 +806,21 @@ cv.addEventListener('pointerdown', e => {
   if (e.button === 0 && G.tool) doClick();
 });
 cv.addEventListener('contextmenu', e => e.preventDefault());
-/* ---------------- Modal: Cách chơi / Điều khoản ---------------- */
-let modalPausedByMe = false;
+/* ---------------- Modal: Hướng dẫn (từng bước) / Điều khoản ---------------- */
+let modalPausedByMe = false, modalKind = 'help', slideIdx = 0;
+const slides = [...document.querySelectorAll('#mHelp .slide')];
+$('dots').innerHTML = slides.map(() => '<i></i>').join('');
+function showSlide(i) {
+  slideIdx = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => s.classList.toggle('show', k === slideIdx));
+  [...$('dots').children].forEach((d, k) => d.classList.toggle('on', k === slideIdx));
+  $('mPrev').classList.toggle('hide', modalKind !== 'help' || slideIdx === 0);
+  $('mOk').textContent = modalKind === 'help' ? (slideIdx === slides.length - 1 ? 'Bắt đầu chơi' : 'Tiếp theo ›') : 'Đã hiểu';
+}
 function openModal(which) {
+  modalKind = which;
   $('mHelp').classList.toggle('show', which === 'help'); $('mTerms').classList.toggle('show', which === 'terms');
-  $('modal').classList.add('show'); G.tool = null;
+  showSlide(0); $('modal').classList.add('show'); G.tool = null;
   if (G.phase === 'wave' && !G.paused) { G.paused = true; modalPausedByMe = true; }
 }
 function closeModal() {
@@ -694,11 +832,19 @@ function closeModal() {
 }
 $('bHelp').addEventListener('click', e => { e.currentTarget.blur(); openModal('help'); });
 $('bTerms').addEventListener('click', e => { e.currentTarget.blur(); openModal('terms'); });
-$('mClose').addEventListener('click', closeModal); $('mOk').addEventListener('click', closeModal);
+$('mClose').addEventListener('click', closeModal);
+$('mOk').addEventListener('click', () => { if (modalKind === 'help' && slideIdx < slides.length - 1) showSlide(slideIdx + 1); else closeModal(); });
+$('mPrev').addEventListener('click', () => showSlide(slideIdx - 1));
 $('modal').addEventListener('pointerdown', e => { if (e.target === $('modal')) closeModal(); });
 
 window.addEventListener('keydown', e => {
-  if ($('modal').classList.contains('show')) { if (e.key === 'Escape') closeModal(); if (e.key === ' ') e.preventDefault(); return; }
+  if ($('modal').classList.contains('show')) {
+    if (e.key === 'Escape') closeModal();
+    else if (modalKind === 'help' && e.key === 'ArrowRight') showSlide(slideIdx + 1);
+    else if (modalKind === 'help' && e.key === 'ArrowLeft') showSlide(slideIdx - 1);
+    if (e.key === ' ') e.preventDefault();
+    return;
+  }
   if (e.repeat && e.key === ' ') return;
   const k = e.key;
   if (k === '1') setTool('tower'); else if (k === '2') setTool('trap'); else if (k === '3') setTool('wall'); else if (k === '4') setTool('sell');
@@ -711,6 +857,7 @@ $('bCancel').addEventListener('click', e => { e.currentTarget.blur(); G.tool = n
 $('bSpeed').addEventListener('click', () => { G.speed = G.speed === 1 ? 2 : 1; });
 $('bPause').addEventListener('click', e => { e.currentTarget.blur(); togglePause(); });
 $('bAlgo').addEventListener('click', e => { e.currentTarget.blur(); G.showAlgo = !G.showAlgo; });
+$('bDist').addEventListener('click', e => { e.currentTarget.blur(); G.showDist = !G.showDist; });
 $('bRestart').addEventListener('click', e => { e.currentTarget.blur(); resetGame(); });
 $('again').addEventListener('click', () => resetGame());
 
@@ -720,7 +867,7 @@ function rr(x, y, w, h, r) {
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
 function pill(x, y, text, o = {}) {
-  const fs = o.fs || 11; ctx.font = '600 ' + fs + 'px ' + CFG.FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const fs = o.fs || 12; ctx.font = '600 ' + fs + 'px ' + CFG.FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const w = ctx.measureText(text).width + (o.pad || 12), h = fs + 7;
   rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = o.bg || '#0b1120'; ctx.fill();
   ctx.lineWidth = 1; ctx.strokeStyle = o.border || '#334155'; ctx.stroke();
@@ -876,13 +1023,33 @@ function render(T) {
     ctx.restore();
     if (t.recoil > 0.5) { ctx.strokeStyle = 'rgba(226,232,240,' + (t.recoil - 0.5) + ')'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(n.x, n.y, 12 + (1 - t.recoil) * 14, 0, 6.283); ctx.stroke(); }
   }
-  // algorithm labels (dist[u] & hops)
-  if (G.showAlgo) {
+  // algorithm labels (d = tổng trọng số nhỏ nhất, h = số cạnh ít nhất) — chỉ hiện khi bật "Hiện số d / h"
+  if (G.showDist) {
     for (const n of g.nodes.values()) {
       const d = G.algo.dij.dist.get(n.id), h = G.algo.bfs.dist.get(n.id), r = n.type === 'normal' ? 15 : 19;
-      pill(n.x, n.y - r - 11, 'd=' + (d === Infinity ? '∞' : d), { fs: 10, color: '#7dd3fc', border: 'rgba(56,189,248,.45)', pad: 9 });
-      pill(n.x, n.y + r + 11, 'h=' + (h === undefined ? '∞' : h), { fs: 10, color: '#fdba74', border: 'rgba(251,146,60,.45)', pad: 9 });
+      pill(n.x, n.y - r - 11, 'd=' + (d === Infinity ? '∞' : d), { fs: 11, color: '#7dd3fc', border: 'rgba(56,189,248,.45)', pad: 9 });
+      pill(n.x, n.y + r + 11, 'h=' + (h === undefined ? '∞' : h), { fs: 11, color: '#fdba74', border: 'rgba(251,146,60,.45)', pad: 9 });
     }
+  }
+  // tên Spawn / Base cho dễ hiểu
+  { const S0 = nodeOf(SPAWN), B0 = nodeOf(BASE), dy = G.showDist ? 44 : 36;
+    pill(S0.x, S0.y + dy, 'XUẤT PHÁT', { fs: 11, color: COL.spawn, border: 'rgba(251,113,133,.55)' });
+    pill(B0.x, B0.y + dy, 'NHÀ CHÍNH', { fs: 11, color: COL.base, border: 'rgba(45,212,191,.55)' }); }
+  // gợi ý vị trí đặt theo nhiệm vụ hiện tại (chỉ ở Wave 1)
+  const cqi = (G.phase === 'build' && G.wave === 1) ? curQuest() : -1, dp = G.algo.dij.path;
+  if (cqi >= 0 && dp && dp.length > 3 && QUESTS[cqi].key !== 'start') {
+    const key = QUESTS[cqi].key, pulse = 0.5 + 0.5 * Math.sin(T * 4); let lx, ly, label;
+    ctx.save(); ctx.setLineDash([5, 4]); ctx.lineWidth = 2.6; ctx.strokeStyle = 'rgba(45,212,191,' + (0.5 + 0.4 * pulse) + ')';
+    if (key === 'tower') {
+      for (const id of dp.slice(1, -1)) if (!G.towers.has(id)) { const n = nodeOf(id); ctx.beginPath(); ctx.arc(n.x, n.y, 23 + pulse * 3, 0, 6.283); ctx.stroke(); }
+      const n = nodeOf(dp[Math.floor(dp.length / 2)]); lx = n.x; ly = n.y - 40; label = 'Đặt trụ ở một vòng tròn này';
+    } else {
+      const a = nodeOf(dp[1]), b = nodeOf(dp[2]); ctx.lineWidth = 9; ctx.setLineDash([]); ctx.strokeStyle = 'rgba(45,212,191,' + (0.12 + 0.18 * pulse) + ')';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      lx = (a.x + b.x) / 2; ly = (a.y + b.y) / 2 - 26; label = 'Nhấp vào đoạn đường này';
+    }
+    ctx.restore();
+    pill(lx, ly, label, { fs: 12, color: '#99f6e4', border: 'rgba(45,212,191,.7)', pad: 16 });
   }
   // bullets (thin trail)
   ctx.lineCap = 'round';
@@ -1079,7 +1246,7 @@ if (/[?&]test/.test(location.search)) {
   const el = $('testout'); el.id = 'testout'; el.textContent = 'SELFTEST ' + (out.pass ? 'PASS' : 'FAIL') + '\n' + out.results.map(r => (r.pass ? '[OK]   ' : '[FAIL] ') + r.test + (r.info ? '  — ' + r.info : '')).join('\n');
 }
 requestAnimationFrame(t => { last = t; frame(t); });
-if (!/[?&]test/.test(location.search)) {
+if (!/[?&](test|nohelp)/.test(location.search)) {
   let seen = false; try { seen = !!localStorage.getItem('gd_seen_help'); } catch (e) { /* bỏ qua */ }
   if (!seen) openModal('help');
 }
